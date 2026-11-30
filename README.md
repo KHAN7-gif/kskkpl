@@ -31,6 +31,20 @@ Run `node tests/validate.cjs` to check fixture uniqueness, standings, qualificat
 
 The public application is at the repository root. `admin/` contains the admin application; `flags/` and `players/` contain local image assets.
 
-Admin changes are stored in that browser's localStorage and are not yet synced to the public demo. The static admin path is not authentication; server-side access control is needed before using it for confidential data.
+Admin changes are stored in that browser's localStorage. Public updates use the manual snapshot publication workflow below; admin edits do not sync automatically. The static admin path is not authentication; server-side access control is needed before using it for confidential data.
 
 Hosting configuration and credentials are excluded from this repository.
+
+## Spectator tools
+
+Overview includes team/state search, followed teams saved on the device, and a date selector with Live, Upcoming and Completed matches. Dates use Malaysia time. Outside tournament dates the view shows an empty state and an explicit button to browse the tournament; demo dates are never presented as today.
+
+Teams show a qualification label. Qualification is confirmed only when the group is complete. Match Remarks includes **Share** (native share or a copyable link) and **Save card** (PNG). Links use `#match=ID`. A scoring guide is available in Teams, Standings and About.
+
+## Full backup and public snapshots
+
+In **Admin → About → Tournament data**, export a JSON backup or import a previous backup. Import validates the tournament structure and score records, then asks before replacing local data. Export your current data first. The data label can be Demo or Official; exporting does not publish or clear data.
+
+To update the public website, upload the exported **tournament.json** to the repository root and commit it to `main`. After GitHub Pages deploys, the public view checks this file every 30 seconds. It shows the snapshot timestamp and keeps existing data if the network or validation fails. Admin drafts are never overwritten by this feed. Without a published snapshot the original demo remains visible. This is manual snapshot publication, not automatic real-time admin synchronisation. No backend or credentials are embedded in the website.
+
+For browser integration checks, start `python -m http.server 8767` and run `node tests/spectator.cjs` with Playwright and Chromium installed. Set `TEST_BASE_URL` to use another local test server.
