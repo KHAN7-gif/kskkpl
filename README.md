@@ -1,34 +1,36 @@
-# KSKKPL · Kejohanan Lawn Bowls
+# KSKKPL · Lawn Bowls Championship
 
-Webapp statik kejohanan lawn bowls triples: 64 pasukan, 8 kumpulan, 8 rink dan 192 pemain demo. Tema merah, biru, kuning dan putih.
+Static lawn bowls tournament webapp with English navigation, fixtures, results, group standings and team profiles.
 
-## Struktur
+Live website: https://khan7-gif.github.io/kskkpl/
 
-- `index.html`, `app.js`, `style.css`: paparan awam.
-- `admin/`: paparan pentadbir.
-- `flags/`, `players/`: bendera dan gambar pemain.
-- `tests/validate.cjs`: semakan jadual, keputusan, kelayakan dan interaksi.
+## Navigation
 
-## Jalankan
+- **Overview:** tournament progress and group summaries.
+- **Schedule:** fixtures, filters and the knockout bracket.
+- **Results:** completed matches, newest first, with stage filters and end-by-end Remarks.
+- **Group Standings:** points, shot difference, qualification, position movement, Last 5 and next opponents.
+- **Teams:** team profiles, three players per team, photos and statistics.
+- **About:** format, scoring, dates, breaks and a guide to the app.
 
-Jalankan `python -m http.server 3000` dari folder ini. Buka `http://localhost:3000` untuk paparan awam, atau `http://localhost:3000/admin/` untuk pentadbir.
+Phone and tablet layouts include a hamburger menu, popup filters and compact, scrollable standings.
 
-Semakan: `node tests/validate.cjs`.
+## Format and current demo progress
 
-## Data semasa
+64 teams in eight groups of eight; triples, eight rinks, 13 Ends and estimated 90-minute slots. Each group plays a full single round robin. A win earns 2 points, a draw 1 and a loss 0. The top four in each group qualify for the Round of 32. Tied knockout matches continue with extra Ends until a winner is decided.
 
-Kumpulan A selesai enam pusingan; Kumpulan B–H selesai tujuh pusingan. Jumlah 220 perlawanan kumpulan selesai. Baki empat perlawanan Kumpulan A dan semua perlawanan kalah mati belum dimainkan. Top 4 setiap kumpulan layak ke Top 32.
+Group A has completed six rounds. Groups B–H have completed all seven. There are 220 completed group matches, four remaining group fixtures and 32 unplayed knockout fixtures. The schedule runs from 28 January to 1 February 2027 in Malaysia time (UTC+8).
 
-Menang +2 Point, seri +1 Point, kalah tanpa point tambahan. Perlawanan terdiri daripada 13 Ends; keputusan seri dalam kalah mati memerlukan Extra Ends.
+## Run and validate
 
-## Paparan
+Run `python -m http.server 3000` from the repository root. Open `http://localhost:3000/` for the public view or `/admin/` for the admin view.
 
-Jadual dan Remarks, kedudukan kumpulan, matriks lawan, Last 5, Next Match, penanda pergerakan kedudukan dan profil pasukan. Navigasi hamburger disediakan untuk telefon dan iPad.
+Run `node tests/validate.cjs` to check fixture uniqueness, standings, qualification, knockout progression, scoring, navigation and display helpers.
 
-Paparan awam: https://gelanggang-lawn-bowls-awam.apengtakahashi.chatgpt.site
+## Files and storage
 
-## Had penyimpanan
+The public application is at the repository root. `admin/` contains the admin application; `flags/` and `players/` contain local image assets.
 
-Kemas kini admin disimpan dalam localStorage pelayar tersebut. Paparan awam menggunakan data contoh yang diterbitkan dan belum disegerakkan dengan perubahan admin. Laluan admin statik bukan kawalan akses; jangan gunakannya untuk data sulit tanpa pengesahan pengguna pada pelayan.
+Admin changes are stored in that browser's localStorage and are not yet synced to the public demo. The static admin path is not authentication; server-side access control is needed before using it for confidential data.
 
-Repo ini mengandungi salinan sumber aplikasi sahaja. Konfigurasi hosting, token dan sejarah repo esports tidak disertakan.
+Hosting configuration and credentials are excluded from this repository.
