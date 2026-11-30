@@ -290,3 +290,22 @@ body>aside{position:relative;inset:auto;width:100%;display:grid;grid-template-co
  .round-robin-matrix .matrix-match .progressive-earned>b{font-size:.625rem}
  .round-robin-matrix tfoot{display:none}
 }
+
+/* Wilayah flag palette for overview fixture cards. */
+.fixture-board{background:white;border-color:var(--wp-line)}
+.fixture-list-header{background:var(--wp-blue);color:white;border-bottom:3px solid var(--wp-yellow)}
+.fixture-card{background:white;border-color:var(--wp-line);color:var(--wp-blue)}
+.fixture-meta{border-color:var(--wp-line)}
+.fixture-match-number{color:var(--wp-red);font-weight:800}
+.fixture-date,.fixture-time span,.fixture-rink,.fixture-status,.fixture-status.is-complete,.fixture-scoreboard .fixture-pending{color:var(--wp-muted)}
+.fixture-time time{color:var(--wp-blue)}
+.fixture-round{background:#edf3ff;border:1px solid #cad8ef;color:var(--wp-blue)}
+.fixture-score-row+.fixture-score-row,.fixture-details{border-color:var(--wp-line)}
+.fixture-score-row .summary-team strong,.fixture-winner .summary-team strong{color:var(--wp-blue)}
+.fixture-shot{background:#f1f5ff;border-color:#cbd9ef;color:var(--wp-blue)}
+.fixture-winner .fixture-shot{background:var(--wp-yellow);border-color:var(--wp-yellow);color:var(--wp-blue);box-shadow:0 2px 0 var(--wp-red)}
+.fixture-details button{background:var(--wp-blue);border-color:var(--wp-blue);color:white;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.fixture-details button:hover{background:var(--wp-yellow);border-color:var(--wp-yellow);color:var(--wp-blue)}
+.fixture-details button:focus-visible{outline:3px solid var(--wp-red);outline-offset:3px}
+.fixture-details button:disabled{background:#edf3ff;border-color:var(--wp-line);color:var(--wp-muted);box-shadow:none}
+@media(max-width:800px){.fixture-card{border:1px solid var(--wp-line)!important;border-top:3px solid var(--wp-red)!important;box-shadow:0 3px 12px #082b6f0a}.fixture-meta,.fixture-details{border-color:var(--wp-line)}}
