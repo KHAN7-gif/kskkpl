@@ -16,7 +16,31 @@ body>aside[data-sidebar-collapsed] #sidebarToggle svg{transform:scaleX(-1)}
 body>aside[data-sidebar-collapsed]>nav.main-menu-links{position:static;display:grid;width:100%;max-height:none;margin:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
 body>aside[data-sidebar-collapsed]>nav.main-menu-links>button{justify-content:center;width:100%;min-height:44px;padding:0}
 }
-</style><body><aside><button type="button" id="sidebarToggle" aria-label="Collapse sidebar" title="Collapse sidebar" aria-controls="mainMenu" aria-expanded="true"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button><a class="brand" href="#" aria-label="Gelanggang"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>gelanggang<small>LAWN BOWLS · RESULTS</small></span></a><div class="aside-label">TOURNAMENT</div><nav id="mainMenu" class="main-menu-links" aria-label="Main menu"><button data-view="overview" class="active" aria-label="Overview" title="Overview"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg><span class="sidebar-label">Overview</span></button><button data-view="schedule" aria-label="Schedule" title="Schedule"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span class="sidebar-label">Schedule</span></button><button data-view="results" aria-label="Results" title="Results"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="sidebar-label">Results</span></button><button data-view="standings" aria-label="Group Standings" title="Group Standings"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 16v-4m6 4V4m6 12V8"/></svg><span class="sidebar-label">Group Standings</span></button><button data-view="teams" aria-label="Teams" title="Teams"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></svg><span class="sidebar-label">Teams</span></button><button data-view="about" aria-label="About" title="About"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span class="sidebar-label">About</span></button></nav><div class="aside-bottom"><span class="pill">DEMO MODE</span><p>64 teams. One champion.</p><small>Public read-only view. Demo data is not yet synced with admin changes.</small></div></aside><main><header><div><span class="eyebrow">PUBLIC VIEW · TOURNAMENT RESULTS</span><h1>Lawn Bowls Championship</h1><p>Triples · 64 teams · 8 groups · Top 4 advance to Round of 32</p></div><div class="actions"><button id="print">Print</button><button id="export">Export CSV</button></div></header><div class="toolbar"><div class="demo"><i></i> Sample data <span>•</span> Demo tournament data</div><span class="tag">Read only</span></div><section id="content"></section><footer>GELANGGANG <span>Win +2 Point · Draw +1 Point</span></footer></main><dialog id="editor"><form id="scoreForm"><div class="eyebrow">REMARKS · ENDS RESULTS</div><h2 id="matchTitle"></h2><p>Cumulative score after each end.</p><div class="scoreFields"></div><p id="scoreError" role="alert"></p><div class="actions"><button type="button" id="cancel">Close</button></div></form></dialog><div id="toast" role="status"></div><script src="app.js?v=spectatortools59"></script><script src="enhancements.js?v=spectatortools59"></script><script>
+
+#openingPromo{position:fixed;inset:0;box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:0;border:0;border-radius:16px;background:#fff;color:#102b59;box-shadow:0 20px 60px #061d4c55;overflow:auto}
+#openingPromo::backdrop{background:#091c38b8}
+.opening-promo-header{position:relative;padding:28px 66px 24px 24px;background:#10316b;color:white;border-bottom:4px solid #ffcf36}
+.opening-promo-header p{margin:0 0 10px;color:#ffdc62;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.opening-promo-header h2{margin:0;font-size:clamp(1.35rem,5vw,1.85rem);line-height:1.2}
+#openingPromoDismiss{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;border-color:#6685b7;background:#183e79;color:white;font-size:1.35rem}
+.opening-promo-body{padding:22px 24px 24px}
+.opening-promo-body p{margin:0 0 18px;line-height:1.55}
+#openingPromoSchedule{min-height:44px;background:#10316b;color:white;border-color:#10316b}
+@media print{#openingPromo,#openingPromo::backdrop{display:none}}
+</style><body><aside><button type="button" id="sidebarToggle" aria-label="Collapse sidebar" title="Collapse sidebar" aria-controls="mainMenu" aria-expanded="true"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-11-3 3 3 3"/></svg></button><a class="brand" href="#" aria-label="Gelanggang"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>gelanggang<small>LAWN BOWLS · RESULTS</small></span></a><div class="aside-label">TOURNAMENT</div><nav id="mainMenu" class="main-menu-links" aria-label="Main menu"><button data-view="overview" class="active" aria-label="Overview" title="Overview"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg><span class="sidebar-label">Overview</span></button><button data-view="schedule" aria-label="Schedule" title="Schedule"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span class="sidebar-label">Schedule</span></button><button data-view="results" aria-label="Results" title="Results"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span class="sidebar-label">Results</span></button><button data-view="standings" aria-label="Group Standings" title="Group Standings"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 16v-4m6 4V4m6 12V8"/></svg><span class="sidebar-label">Group Standings</span></button><button data-view="teams" aria-label="Teams" title="Teams"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-15a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></svg><span class="sidebar-label">Teams</span></button><button data-view="about" aria-label="About" title="About"><svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span class="sidebar-label">About</span></button></nav><div class="aside-bottom"><span class="pill">DEMO MODE</span><p>64 teams. One champion.</p><small>Public read-only view. Demo data is not yet synced with admin changes.</small></div></aside><main><header><div><span class="eyebrow">PUBLIC VIEW · TOURNAMENT RESULTS</span><h1>Lawn Bowls Championship</h1><p>Triples · 64 teams · 8 groups · Top 4 advance to Round of 32</p></div><div class="actions"><button id="print">Print</button><button id="export">Export CSV</button></div></header><div class="toolbar"><div class="demo"><i></i> Sample data <span>•</span> Demo tournament data</div><span class="tag">Read only</span></div><section id="content"></section><footer>GELANGGANG <span>Win +2 Point · Draw +1 Point</span></footer></main><dialog id="editor"><form id="scoreForm"><div class="eyebrow">REMARKS · ENDS RESULTS</div><h2 id="matchTitle"></h2><p>Cumulative score after each end.</p><div class="scoreFields"></div><p id="scoreError" role="alert"></p><div class="actions"><button type="button" id="cancel">Close</button></div></form></dialog><dialog id="openingPromo" lang="ms" aria-labelledby="openingPromoTitle" aria-describedby="openingPromoDescription">
+  <div class="opening-promo-header">
+    <p>Gelanggang</p>
+    <h2 id="openingPromoTitle">Lawn Bowls Championship</h2>
+    <form method="dialog">
+      <button id="openingPromoDismiss" aria-label="Tutup promosi" autofocus>×</button>
+    </form>
+  </div>
+  <div class="opening-promo-body">
+    <p id="openingPromoDescription">Ikuti jadual, keputusan dan kedudukan pasukan dalam kejohanan triples.</p>
+    <button id="openingPromoSchedule" type="button">Lihat Jadual</button>
+  </div>
+</dialog>
+<div id="toast" role="status"></div><script src="app.js?v=spectatortools59"></script><script src="enhancements.js?v=spectatortools59"></script><script>
 const sidebarToggle = document.getElementById('sidebarToggle');
 const sidebar = sidebarToggle.closest('aside');
 const mobileSidebarLayout = window.matchMedia('(max-width:1180px), (any-pointer:coarse) and (max-width:1366px)');
@@ -38,4 +62,29 @@ sidebarToggle.addEventListener('click', () => {
 mobileSidebarLayout.addEventListener('change', event => {
   if (event.matches) setSidebarCollapsed(false);
 });
+</script><script>
+(() => {
+  const promo = document.getElementById('openingPromo');
+  const schedule = document.querySelector('nav button[data-view="schedule"]');
+  if (typeof promo.showModal !== 'function' || !schedule || document.querySelector('dialog[open]')) return;
+
+  const sessionKey = 'kskkpl:opening-promo:v1';
+  try {
+    if (sessionStorage.getItem(sessionKey)) return;
+  } catch {
+    // Continue when session storage is unavailable.
+  }
+
+  document.getElementById('openingPromoSchedule').addEventListener('click', () => {
+    promo.close();
+    schedule.click();
+  });
+  promo.showModal();
+
+  try {
+    sessionStorage.setItem(sessionKey, 'shown');
+  } catch {
+    // The promotion can still be dismissed without session storage.
+  }
+})();
 </script></body></html>
